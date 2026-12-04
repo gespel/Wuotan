@@ -3,6 +3,7 @@
 #include <libssh/libssh.h>
 
 int try_password(char *username, char *password) {
+    fprintf(stdout, "Trying user: %s, password: %s\n", username, password);
     ssh_session my_ssh_session = ssh_new();
     int rc;
 
