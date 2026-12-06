@@ -36,7 +36,7 @@ int try_password(char *username, char *password) {
     
 }
 
-int main() {
+int crack() {
     printf("Starting Wuotan...\n");
     while (1) {
         try_password("sten", "sten");
