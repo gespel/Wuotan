@@ -8,3 +8,7 @@ target_link_libraries(wuotan_core PRIVATE ssh)
 add_executable(wuotan src/main.c)
 
 target_link_libraries(wuotan PRIVATE wuotan_core)
+
+target_include_directories(wuotan PUBLIC include)
+
+target_include_directories(wuotan_core PUBLIC include)

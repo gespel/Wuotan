@@ -1,4 +1,4 @@
-#include "../include/wuotan.h"
+#include "wuotan.h"
 
 int main() {
     crack();
