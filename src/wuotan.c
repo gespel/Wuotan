@@ -3,14 +3,14 @@
 #include <stdlib.h>
 #include <libssh/libssh.h>
 
-#define SIMPLE_CHARSET_LENGTH 26
-static const char simple_charset[] = {'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z'};
+#define SIMPLE_CHARSET_LENGTH 36
+static const char simple_charset[] = {'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9'};
 
 int generate_password(char **password, int *password_length) {
 
     srand(time(NULL));
 
-    int random_length = rand() % 16;
+    int random_length = rand() % 16 + 4;
     //printf("Generated length: %d\n", random_length);
 
     *password = malloc(sizeof(char) * random_length + 1);
@@ -61,7 +61,7 @@ int try_password(char *username, char *password) {
 int crack() {
     printf("Starting Wuotan...\n");
 
-    while (1) {
+    for (int try = 0; try < 10; try++) {
         char *password;
         int password_length;
         generate_password(&password, &password_length);
