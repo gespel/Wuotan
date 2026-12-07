@@ -3,7 +3,7 @@ project(wuotan)
 
 add_library(wuotan_core SHARED src/wuotan.c)
 
-target_link_libraries(wuotan_core PRIVATE ssh)
+target_link_libraries(wuotan_core PRIVATE ssh pthread)
 
 add_executable(wuotan src/main.c)
 

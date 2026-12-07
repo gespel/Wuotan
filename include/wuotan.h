@@ -1,5 +1,5 @@
 #pragma once
 
-int crack();
+void* crack(void *arg);
 
 int try_password(char *username, char *password);
